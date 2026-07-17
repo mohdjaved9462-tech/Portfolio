@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohd Javed — AI Engineer & n8n Automation Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070b10;
+  --surface:#0e1420;
+  --surface2:#141c2a;
+  --surface3:#1a2336;
+  --accent:#00d4ff;
+  --accent2:#a259ff;
+  --accent3:#00ff88;
+  --amber:#ffb347;
+  --pink:#ff4d8f;
+  --text:#dce8f5;
+  --muted:#6a7f99;
+  --border:rgba(255,255,255,0.06);
+  --border-accent:rgba(0,212,255,0.2);
+  --glow:rgba(0,212,255,0.15);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Syne',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:2px}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+  opacity:0.4;
+}
+
+/* GRID BG */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+  z-index:0;
+}
+
+.wrapper{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 2rem}
+
+/* ============ NAV ============ */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,11,16,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:1rem 0;
+}
+.nav-inner{
+  max-width:1000px;margin:0 auto;padding:0 2rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{
+  font-family:'Space Mono',monospace;
+  font-size:0.9rem;letter-spacing:2px;text-decoration:none;
+  display:inline-block;
+}
+.logo .lch{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),#00ff88,#ffb347,var(--accent));
+  background-size:400% auto;-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  animation:logoShine 2.2s linear infinite, logoBounce 1.8s ease-in-out infinite;
+  animation-delay:0s, calc(var(--i) * 0.06s);
+  filter:drop-shadow(0 0 6px rgba(162,89,255,0.35));
+}
+@keyframes logoShine{0%{background-position:0% center}100%{background-position:400% center}}
+@keyframes logoBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;
+  transition:color 0.2s;font-family:'Space Mono',monospace;
+}
+.nav-links a:hover{color:var(--accent)}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:8rem 0 4rem;position:relative;
+}
+.hero-glow{
+  position:absolute;top:20%;left:-10%;
+  width:600px;height:600px;
+  background:radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;top:30%;right:-10%;
+  width:500px;height:500px;
+  background:radial-gradient(circle, rgba(162,89,255,0.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:1000px}
+.hero-flex{display:flex;align-items:center;justify-content:space-between;gap:3rem}
+.hero-text{max-width:680px}
+.hero-photo-wrap{flex-shrink:0}
+.hero-photo-ring{
+  position:relative;width:230px;height:230px;border-radius:50%;
+  padding:4px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2),#00ff88,#ffb347,var(--accent));
+  background-size:300% 300%;
+  animation:ringSpin 6s linear infinite;
+  box-shadow:0 0 40px rgba(0,212,255,0.25),0 0 70px rgba(162,89,255,0.15);
+}
+.hero-photo{
+  display:block;width:100%;height:100%;border-radius:50%;
+  object-fit:cover;border:4px solid #0a0e14;background:#0a0e14;
+}
+@keyframes ringSpin{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@media(max-width:900px){
+  .hero-flex{flex-direction:column-reverse;text-align:center;gap:2rem}
+  .hero-text{max-width:100%}
+  .hero-photo-ring{width:170px;height:170px}
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:'Space Mono',monospace;font-size:0.72rem;
+  letter-spacing:3px;color:var(--accent);text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.hero-eyebrow::before{
+  content:'';display:block;width:30px;height:1px;background:var(--accent);
+}
+.hero h1{
+  font-size:clamp(2.8rem, 7vw, 5.5rem);
+  font-weight:800;line-height:1.05;
+  letter-spacing:-2px;margin-bottom:0.3rem;
+}
+.hero h1 .line2{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(0,212,255,0.4);
+}
+.hero h1 .accent{color:var(--accent)}
+.hero-sub{
+  font-size:1rem;color:var(--muted);
+  max-width:500px;margin:1.5rem 0 2.5rem;
+  line-height:1.8;font-family:'Space Mono',monospace;
+  font-size:0.85rem;
+}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn-primary{
+  background:var(--accent);color:#000;
+  padding:0.8rem 2rem;border-radius:4px;
+  text-decoration:none;font-size:0.82rem;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  transition:all 0.2s;display:inline-block;
+}
+.btn-primary:hover{background:#fff;transform:translateY(-1px)}
+.btn-outline{
+  border:1px solid var(--accent2);color:var(--accent2);
+  padding:0.8rem 2rem;border-radius:4px;
+  text-decoration:none;font-size:0.82rem;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  transition:all 0.2s;display:inline-block;
+}
+.btn-outline:hover{background:rgba(162,89,255,0.1);transform:translateY(-1px)}
+
+.taglines{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden;
+}
+.tagline-item{
+  background:var(--surface);padding:1rem 1.2rem;
+  font-family:'Space Mono',monospace;font-size:0.75rem;
+  color:var(--muted);line-height:1.5;
+}
+.tagline-item strong{display:block;color:var(--text);margin-bottom:0.2rem;font-size:0.8rem}
+
+/* ============ SECTION COMMONS ============ */
+section{padding:5rem 0}
+.section-header{margin-bottom:3rem}
+.section-eyebrow{
+  font-family:'Space Mono',monospace;font-size:0.68rem;
+  letter-spacing:3px;color:var(--accent2);text-transform:uppercase;
+  margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem;
+}
+.section-eyebrow::after{content:'';flex:1;height:1px;background:var(--border);max-width:100px}
+.section-title{font-size:2rem;font-weight:700;letter-spacing:-0.5px}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.about-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:1.8rem;position:relative;overflow:hidden;
+}
+.about-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, var(--accent), var(--accent2));
+}
+.about-label{
+  font-family:'Space Mono',monospace;font-size:0.68rem;
+  letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:0.8rem;
+}
+.about-card p{font-size:0.88rem;color:rgba(220,232,245,0.7);line-height:1.85}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.stat-box{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:6px;padding:1rem;text-align:center;
+}
+.stat-num{font-size:1.8rem;font-weight:800;color:var(--accent);line-height:1}
+.stat-label{font-size:0.7rem;color:var(--muted);margin-top:0.3rem;font-family:'Space Mono',monospace;letter-spacing:1px}
+
+/* ============ SKILLS ============ */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.skill-block{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:1.5rem;
+}
+.skill-block-head{
+  display:flex;align-items:center;gap:0.8rem;margin-bottom:1rem;
+  padding-bottom:0.8rem;border-bottom:1px solid var(--border);
+}
+.skill-dot{width:8px;height:8px;border-radius:50%}
+.skill-block-title{
+  font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  font-family:'Space Mono',monospace;
+}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:3px;padding:4px 10px;font-size:0.72rem;
+  font-family:'Space Mono',monospace;color:var(--muted);
+  transition:all 0.2s;
+}
+.pill:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,0.05)}
+
+/* ============ PROJECTS ============ */
+.projects-list{display:flex;flex-direction:column;gap:1.5rem}
+.project-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;
+  transition:border-color 0.3s;
+}
+.project-card:hover{border-color:rgba(0,212,255,0.2)}
+.project-inner{padding:2rem}
+.project-meta{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:0.8rem;
+}
+.project-num{
+  font-family:'Space Mono',monospace;font-size:0.68rem;
+  color:var(--muted);letter-spacing:2px;
+}
+.project-tags-top{display:flex;gap:6px}
+.project-title{font-size:1.3rem;font-weight:700;margin-bottom:1.2rem;letter-spacing:-0.3px}
+.project-body{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.2rem}
+.pb-label{
+  font-family:'Space Mono',monospace;font-size:0.65rem;
+  letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:0.4rem;
+}
+.pb-text{font-size:0.84rem;color:rgba(220,232,245,0.7);line-height:1.7}
+.project-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.2rem}
+.stack-badge{
+  background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.15);
+  color:var(--accent);padding:3px 10px;border-radius:3px;
+  font-size:0.7rem;font-family:'Space Mono',monospace;
+}
+.impact-bar{
+  background:rgba(0,255,136,0.05);border:1px solid rgba(0,255,136,0.15);
+  border-radius:6px;padding:1rem 1.2rem;
+  border-left:3px solid var(--accent3);
+}
+.impact-label{
+  font-family:'Space Mono',monospace;font-size:0.65rem;
+  letter-spacing:2px;color:var(--accent3);text-transform:uppercase;margin-bottom:0.35rem;
+}
+.impact-text{font-size:0.84rem;color:rgba(0,255,136,0.8);line-height:1.6}
+
+/* Project accent top bars */
+.project-card:nth-child(1) .project-inner{border-top:2px solid var(--accent)}
+.project-card:nth-child(2) .project-inner{border-top:2px solid var(--accent2)}
+.project-card:nth-child(3) .project-inner{border-top:2px solid var(--accent3)}
+.project-card:nth-child(4) .project-inner{border-top:2px solid var(--amber)}
+.project-card:nth-child(5) .project-inner{border-top:2px solid var(--pink)}
+
+/* ============ WHY HIRE ME ============ */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.why-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:1.5rem;
+  transition:transform 0.2s, border-color 0.2s;
+}
+.why-card:hover{transform:translateY(-3px);border-color:var(--border-accent)}
+.why-number{
+  font-family:'Space Mono',monospace;font-size:2rem;font-weight:700;
+  color:transparent;-webkit-text-stroke:1px rgba(0,212,255,0.25);
+  line-height:1;margin-bottom:0.8rem;
+}
+.why-title{font-size:0.95rem;font-weight:700;margin-bottom:0.6rem}
+.why-text{font-size:0.82rem;color:var(--muted);line-height:1.7}
+
+/* ============ EXPERIENCE ============ */
+.exp-timeline{position:relative;padding-left:2rem}
+.exp-timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:var(--border);
+}
+.exp-item{
+  position:relative;margin-bottom:2.5rem;
+}
+.exp-item::before{
+  content:'';position:absolute;left:-2.35rem;top:0.35rem;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 12px var(--accent);
+}
+.exp-role{font-size:1.1rem;font-weight:700;color:var(--accent);margin-bottom:0.2rem}
+.exp-org{
+  font-family:'Space Mono',monospace;font-size:0.72rem;
+  color:var(--muted);letter-spacing:1px;margin-bottom:1rem;
+}
+.exp-points{list-style:none}
+.exp-points li{
+  font-size:0.85rem;color:rgba(220,232,245,0.7);
+  padding:0.35rem 0 0.35rem 1.2rem;
+  position:relative;line-height:1.6;
+  border-bottom:1px solid var(--border);
+}
+.exp-points li:last-child{border-bottom:none}
+.exp-points li::before{
+  content:'▸';position:absolute;left:0;
+  color:var(--accent2);font-size:0.75rem;top:0.45rem;
+}
+
+/* ============ CONTACT ============ */
+.contact-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:3.5rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.contact-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+}
+.contact-box h2{font-size:2rem;font-weight:800;letter-spacing:-1px;margin-bottom:0.5rem}
+.contact-box p{color:var(--muted);font-size:0.9rem;margin-bottom:2rem;font-family:'Space Mono',monospace;font-size:0.8rem}
+.email-display{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--surface2);border:1px solid var(--border-accent);
+  border-radius:6px;padding:0.8rem 1.6rem;
+  font-family:'Space Mono',monospace;font-size:0.9rem;
+  color:var(--accent);margin-bottom:2rem;cursor:pointer;
+  transition:all 0.2s;
+}
+.email-display:hover{background:rgba(0,212,255,0.08);border-color:var(--accent)}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.social-link{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:4px;padding:0.6rem 1.2rem;
+  font-family:'Space Mono',monospace;font-size:0.72rem;
+  letter-spacing:1px;color:var(--muted);text-decoration:none;
+  text-transform:uppercase;transition:all 0.2s;
+}
+.social-link:hover{border-color:var(--accent2);color:var(--accent2)}
+
+/* ============ FOOTER ============ */
+footer{
+  border-top:1px solid var(--border);padding:2rem 0;
+  text-align:center;font-family:'Space Mono',monospace;
+  font-size:0.68rem;color:var(--muted);letter-spacing:2px;
+}
+.footer-inner{max-width:1000px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center}
+
+/* ============ PALETTE SECTION ============ */
+.palette-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:1rem}
+.swatch{width:40px;height:40px;border-radius:6px;border:1px solid var(--border);flex-shrink:0}
+.palette-info{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--muted)}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.hero-content > *{opacity:0;animation:fadeUp 0.7s ease forwards}
+.hero-eyebrow{animation-delay:0.1s}
+.hero h1{animation-delay:0.2s}
+.hero-sub{animation-delay:0.35s}
+.hero-ctas{animation-delay:0.5s}
+.taglines{animation-delay:0.65s}
+
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:4px;vertical-align:text-bottom;animation:blink 1s step-end infinite}
+
+/* ============ MOBILE ============ */
+@media(max-width:700px){
+  .about-grid,.skills-grid,.project-body,.why-grid{grid-template-columns:1fr}
+  .taglines{grid-template-columns:1fr}
+  .hero h1{font-size:2.4rem;letter-spacing:-1px}
+  .nav-links{display:none}
+  .contact-box{padding:2rem 1.5rem}
+  .footer-inner{flex-direction:column;gap:0.5rem}
+  .about-stats{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo" id="dynamicLogo">MOHD.JAVED</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#why">Why Me</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="wrapper">
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-content">
+      <div class="hero-flex">
+      <div class="hero-text">
+      <div class="hero-eyebrow">Available for freelance work</div>
+      <h1>
+        Building<br>
+        <span class="line2">Intelligent</span><br>
+        <span class="accent">Systems<span class="cursor"></span></span>
+      </h1>
+      <p class="hero-sub">
+        AI Engineer · n8n Workflow Automation · Python Developer.<br>
+        I build intelligent automation systems, AI pipelines &amp; smart<br>
+        workflows — that run 24/7 without human intervention.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Hire Me</a>
+        <a href="#projects" class="btn-outline">View Projects</a>
+      </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-ring">
+          <img class="hero-photo" src="data:image/jpeg;base64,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DxxxNbVQNqJtxXYJUotRkoXIZM0cWxlwI0lZNdoQxyC9PBBBVsWgVxYpMVMZJ39hJYIMd71B2mjB74YqF8dWGBDx/wD/AEF1I3AXwSSlQDtpIsyBXyF17jYOCkfGetM/CWYRic3/AP8A/wD/AOChooYJNEMlE68gbDC8MGUUsU68oduCfg14p6L/AAw/6w1uQOPYcQCUk8ImfCM2Fkgg/qLPvGeLohcXHDpKfvww6wQrVm9kl8aKrD8Hc/4wUaV+ajjuZA/aPCIxVuHCKs8w4zVlGTg2xzdPrWWR8u4l652r57XLfbC2bJCCU+4vfQffafVDShnFWbHECdoIhw2pxrm39l7rLSdZYeMVV5lV/wD3330EANwH3wCEAKKJ6KF333z3yCIF57xwOOJ78J94J2D/xAAC/9oADAMBAAIAAwAAABDUL7774IL774IL7774IIL8P8P/AP8Avvggglfvgvvsvvvvqgkvvgjvvuggggtvvvglvvwzzz//AI4IL4L77774IL7776v4IJYb776oIL76r775b5Lc8P77774L74L7774IL77IIIML7L777774L47774L5J74+v/777774IL75b74IIL4L4Kv77777774IL777LbKIqr474L7774L777L74L774IL74L376r777774IIL4L74574IIIIL4IIL4L4IL4IIIIIIIID374L77774IL4L444774I777774L776oL4IL4IIIIIIIL377777774L7774IIIL777777774L44IL4L4IL4L74IL5377774IL6oL77Ib4IvW6JAjDr74IL774IIIIIIL777rIH777L4IL74L77I5SU5il+iTo8V6774IL4IIIIL74L64oX774L774IL76ILhID/APoXigO17aJ2++++++++++++CCC9++CCCCCC++WdRV/0kzZpox51jnQja++++++++++++CC9+C+CCCCW+WWtqE6Io/aS5EE+FHHdW++C+C+++++++++9CCCC++CC++qZH8D1YVpEq4DNXxwH02uiO+Cy++++++ONOyO++CCCCDOGid/mvORHbXOIgxTovGy2+++CC++++CqB+C+++C+CCzOg7EB/glytsx0Jq8h0yqC+++//APghsvgvqfggggvvqj//AI5Mpq7yU+f50UWZ2W4V44L778MP74IIL6kIIIIL4IKv881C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" alt="Mohd Javed">
+        </div>
+      </div>
+      </div>
+      <div class="taglines">
+        <div class="tagline-item"><strong>Tagline 01</strong>"Automate the Repetitive. Engineer the Intelligent."</div>
+        <div class="tagline-item"><strong>Tagline 02</strong>"From Idea to Automation — End to End."</div>
+        <div class="tagline-item"><strong>Tagline 03</strong>"AI + APIs + Logic = Real Business Results."</div>
+        <div class="tagline-item"><strong>Tagline 04</strong>"Python Under the Hood. Automation on the Surface."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <div class="section-eyebrow">Who I Am</div>
+      <div class="section-title">About Me</div>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-label">Quick Summary</div>
+        <p>BCA graduate with hands-on experience as an AI Engineer, n8n Workflow Automation specialist, and Python Developer. I specialize in building AI-powered systems, automating workflows with n8n, integrating APIs, and creating backend solutions that solve real business problems — not just write code for the sake of it.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-label">What I Actually Do</div>
+        <p>I design and deploy end-to-end automation systems — from AI helpdesk bots to multi-step n8n workflows. I work with OpenAI, Gemini, and local AI (Ollama) to build intelligent pipelines. My backend covers REST APIs, MongoDB, JavaScript, and Python. I understand IT operations deeply, meaning I build things that get used in production, not just demoed once.</p>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="stat-num">1+</div>
+        <div class="stat-label">Year Experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Live Projects</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">AI Models Used</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <div class="section-eyebrow">Technical Stack</div>
+      <div class="section-title">Skills</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-block-head">
+          <div class="skill-dot" style="background:var(--accent)"></div>
+          <div class="skill-block-title" style="color:var(--accent)">AI &amp; ML Tools</div>
+        </div>
+        <div class="pills">
+          <span class="pill">OpenAI GPT</span>
+          <span class="pill">Google Gemini</span>
+          <span class="pill">Ollama (Local AI)</span>
+          <span class="pill">Prompt Engineering</span>
+          <span class="pill">AI Response Filtering</span>
+          <span class="pill">AI Triage Logic</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-head">
+          <div class="skill-dot" style="background:var(--accent2)"></div>
+          <div class="skill-block-title" style="color:var(--accent2)">Backend &amp; APIs</div>
+        </div>
+        <div class="pills">
+          <span class="pill">JavaScript</span>
+          <span class="pill">Python</span>
+          <span class="pill">REST APIs</span>
+          <span class="pill">Webhooks</span>
+          <span class="pill">MongoDB</span>
+          
+          <span class="pill">JSON / Data Handling</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-head">
+          <div class="skill-dot" style="background:var(--accent3)"></div>
+          <div class="skill-block-title" style="color:var(--accent3)">Automation</div>
+        </div>
+        <div class="pills">
+          <span class="pill">n8n Workflows</span>
+          <span class="pill">Webhook Triggers</span>
+          <span class="pill">Google Sheets Automation</span>
+          <span class="pill">API Chaining</span>
+          <span class="pill">Ticket Systems</span>
+          <span class="pill">Multi-step Flows</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-head">
+          <div class="skill-dot" style="background:var(--amber)"></div>
+          <div class="skill-block-title" style="color:var(--amber)">Tools &amp; Platforms</div>
+        </div>
+        <div class="pills">
+          <span class="pill">Postman</span>
+          <span class="pill">Google Sheets API</span>
+          <span class="pill">WhatsApp Business API</span>
+          <span class="pill">Git / GitHub</span>
+          <span class="pill">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <div class="section-eyebrow">Real Work</div>
+      <div class="section-title">Projects</div>
+    </div>
+    <div class="projects-list">
+      <!-- P1 -->
+      <div class="project-card" style="border-left:none">
+        <div class="project-inner" style="border-top:2px solid #00d4ff">
+          <div class="project-meta">
+            <div class="project-num">// PROJECT_01</div>
+          </div>
+          <div class="project-title">AI WhatsApp Ticket System</div>
+          <div style="font-size:0.82rem;color:rgba(220,232,245,0.6);margin-bottom:1rem;line-height:1.7;font-family:'Space Mono',monospace;border-left:3px solid rgba(0,212,255,0.3);padding-left:0.8rem;">
+            An intelligent support automation system that reads incoming WhatsApp messages, uses AI to classify them as real problems or casual queries, and takes action accordingly — no human needed.
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="pb-label">Problem</div>
+              <div class="pb-text">Support teams spent significant time reading every WhatsApp message manually — even simple greetings and FAQs created unnecessary tickets, overwhelming agents and slowing resolution times.</div>
+            </div>
+            <div>
+              <div class="pb-label">Solution</div>
+              <div class="pb-text">Built an n8n workflow that captures WhatsApp messages via webhook, passes them through an AI classification layer, and either auto-generates a support ticket (for real issues) or fires an instant AI-crafted reply (for general queries).</div>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem">
+            <div class="pb-label" style="margin-bottom:0.5rem">Key Features</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 1rem">
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">▸</span>AI-powered message intent classification</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">▸</span>Auto ticket generation for real issues only</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">▸</span>Smart AI replies for non-issue queries</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">▸</span>Fully automated — zero manual triage</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">▸</span>24/7 availability with instant response</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">▸</span>Scalable to any business size</div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-badge">n8n</span><span class="stack-badge">WhatsApp Business API</span><span class="stack-badge">OpenAI GPT</span><span class="stack-badge">Webhook</span><span class="stack-badge">REST API</span><span class="stack-badge">JSON Logic</span>
+          </div>
+          <div class="impact-bar">
+            <div class="impact-label">// Business Impact</div>
+            <div class="impact-text">Reduced manual support effort by ~65%. Genuine issues get tickets in under 3 seconds. Response time to routine queries dropped from hours to milliseconds. Agents now handle only escalated, real problems.</div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.7rem;flex-wrap:wrap">
+            <a href="https://workspace.invadertech.com/workflow/workflow/JePB3LlgT35xZAvI" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.25);color:#00d4ff;padding:6px 14px;border-radius:5px;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:1px;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='rgba(0,212,255,0.18)'" onmouseout="this.style.background='rgba(0,212,255,0.08)'">▶ VIEW WORKFLOW ↗</a>
+            <span style="display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:0.68rem;color:#00ff88;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.2);padding:6px 12px;border-radius:5px">● LIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P2 -->
+      <div class="project-card" style="border-left:none">
+        <div class="project-inner" style="border-top:2px solid #a259ff">
+          <div class="project-meta">
+            <div class="project-num">// PROJECT_02</div>
+          </div>
+          <div class="project-title">WhatsApp Ticket System with API Integration</div>
+          <div style="font-size:0.82rem;color:rgba(220,232,245,0.6);margin-bottom:1rem;line-height:1.7;font-family:'Space Mono',monospace;border-left:3px solid rgba(162,89,255,0.3);padding-left:0.8rem;">
+            A production-grade ticket management system that bridges WhatsApp conversations with backend APIs — creating, tracking, and resolving support tickets through a fully automated pipeline.
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="pb-label">Problem</div>
+              <div class="pb-text">Businesses lacked a seamless connection between WhatsApp (their primary customer channel) and their internal ticketing backend — leading to manual data entry, missed issues, and delayed resolutions.</div>
+            </div>
+            <div>
+              <div class="pb-label">Solution</div>
+              <div class="pb-text">Engineered an n8n workflow that captures WhatsApp requests via webhook, authenticates and processes them through a REST API layer, creates structured tickets in the backend, and confirms ticket status back to the user on WhatsApp.</div>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem">
+            <div class="pb-label" style="margin-bottom:0.5rem">Key Features</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 1rem">
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>WhatsApp → API → Ticket full pipeline</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Real-time ticket status confirmation to user</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Secure API authentication and error handling</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Structured data storage for every ticket</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Supports ticket update and closure flow</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Zero manual data entry required</div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-badge">n8n</span><span class="stack-badge">WhatsApp Business API</span><span class="stack-badge">REST API</span><span class="stack-badge">Webhook</span><span class="stack-badge">MongoDB</span><span class="stack-badge">JavaScript</span>
+          </div>
+          <div class="impact-bar">
+            <div class="impact-label">// Business Impact</div>
+            <div class="impact-text">Eliminated 100% of manual ticket entry from WhatsApp. Ticket creation time reduced from 5–10 minutes to under 5 seconds. Customers receive instant ticket confirmation — improving satisfaction and transparency.</div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.7rem;flex-wrap:wrap">
+            <a href="https://workspace.invadertech.com/workflow/workflow/sFVlnBAZ0VqsJip2" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:rgba(162,89,255,0.08);border:1px solid rgba(162,89,255,0.25);color:#a259ff;padding:6px 14px;border-radius:5px;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:1px;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='rgba(162,89,255,0.18)'" onmouseout="this.style.background='rgba(162,89,255,0.08)'">▶ VIEW WORKFLOW ↗</a>
+            <span style="display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:0.68rem;color:#00ff88;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.2);padding:6px 12px;border-radius:5px">● LIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P3 -->
+      <div class="project-card" style="border-left:none">
+        <div class="project-inner" style="border-top:2px solid #00ff88">
+          <div class="project-meta">
+            <div class="project-num">// PROJECT_03</div>
+          </div>
+          <div class="project-title">AI Error Detection &amp; Automation System</div>
+          <div style="font-size:0.82rem;color:rgba(220,232,245,0.6);margin-bottom:1rem;line-height:1.7;font-family:'Space Mono',monospace;border-left:3px solid rgba(0,255,136,0.3);padding-left:0.8rem;">
+            A proactive error monitoring system that uses AI to detect, classify, and respond to errors in real time — automatically triggering alerts or corrective actions without waiting for human intervention.
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="pb-label">Problem</div>
+              <div class="pb-text">Development and operations teams were catching errors too late — often only after users reported them. Manual log monitoring was time-consuming, inconsistent, and unable to scale with growing systems.</div>
+            </div>
+            <div>
+              <div class="pb-label">Solution</div>
+              <div class="pb-text">Built an n8n automation pipeline that ingests error signals via webhook, passes them through an AI severity-classification engine, and automatically routes: critical errors to instant alerts, minor issues to log storage, and ambiguous cases to human review queues.</div>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem">
+            <div class="pb-label" style="margin-bottom:0.5rem">Key Features</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 1rem">
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>Real-time error ingestion via webhook</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>AI-based error severity classification</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>Auto-alerts for critical issues</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>Smart routing: alert / log / review queue</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>AI-generated suggested fixes per error type</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>Full audit trail of all detected errors</div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-badge">n8n</span><span class="stack-badge">OpenAI GPT</span><span class="stack-badge">Webhook</span><span class="stack-badge">REST API</span><span class="stack-badge">Python</span><span class="stack-badge">JSON Processing</span>
+          </div>
+          <div class="impact-bar">
+            <div class="impact-label">// Business Impact</div>
+            <div class="impact-text">Mean time to detect (MTTD) reduced by ~80%. Critical errors escalated and alerted in under 2 seconds. Teams shifted from reactive firefighting to proactive error management — saving hours of debugging time weekly.</div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.7rem;flex-wrap:wrap">
+            <a href="https://workspace.invadertech.com/workflow/workflow/pdzO4K0v9i0Qvg6x" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.25);color:#00ff88;padding:6px 14px;border-radius:5px;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:1px;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='rgba(0,255,136,0.18)'" onmouseout="this.style.background='rgba(0,255,136,0.07)'">▶ VIEW WORKFLOW ↗</a>
+            <span style="display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:0.68rem;color:#00ff88;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.2);padding:6px 12px;border-radius:5px">● LIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P4 -->
+      <div class="project-card" style="border-left:none">
+        <div class="project-inner" style="border-top:2px solid #ffb347">
+          <div class="project-meta">
+            <div class="project-num">// PROJECT_04</div>
+          </div>
+          <div class="project-title">STF Intelligent Information System</div>
+          <div style="font-size:0.82rem;color:rgba(220,232,245,0.6);margin-bottom:1rem;line-height:1.7;font-family:'Space Mono',monospace;border-left:3px solid rgba(255,179,71,0.3);padding-left:0.8rem;">
+            An AI-driven automated information retrieval system that processes structured queries and returns accurate, context-aware responses — eliminating the need for manual lookups and data fetching.
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="pb-label">Problem</div>
+              <div class="pb-text">Staff and stakeholders frequently needed to query operational data manually — consuming time, creating inconsistencies, and depending on availability of people who knew where the data lived.</div>
+            </div>
+            <div>
+              <div class="pb-label">Solution</div>
+              <div class="pb-text">Designed an n8n workflow that accepts structured information requests, processes them through AI logic, fetches relevant data from connected sources, and returns a formatted, human-readable response instantly — accessible via chat interface.</div>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem">
+            <div class="pb-label" style="margin-bottom:0.5rem">Key Features</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 1rem">
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">▸</span>Natural language query processing</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">▸</span>AI-powered context-aware responses</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">▸</span>Connected to live data sources</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">▸</span>Formatted, readable output in chat</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">▸</span>No manual lookups or human dependency</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">▸</span>Extendable to any data domain</div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-badge">n8n</span><span class="stack-badge">OpenAI GPT</span><span class="stack-badge">REST API</span><span class="stack-badge">Webhook</span><span class="stack-badge">JavaScript</span><span class="stack-badge">Chat Interface</span>
+          </div>
+          <div class="impact-bar">
+            <div class="impact-label">// Business Impact</div>
+            <div class="impact-text">Information retrieval time cut from 10–15 minutes to under 5 seconds. Reduced dependency on specific team members for data access. Fully self-serve — anyone can query and get instant, accurate answers.</div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.7rem;flex-wrap:wrap">
+            <a href="https://workspace.invadertech.com/workflow/workflow/qBCyJqGpD95YjZ6l" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,179,71,0.08);border:1px solid rgba(255,179,71,0.25);color:#ffb347;padding:6px 14px;border-radius:5px;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:1px;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='rgba(255,179,71,0.18)'" onmouseout="this.style.background='rgba(255,179,71,0.08)'">▶ VIEW WORKFLOW ↗</a>
+            <span style="display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:0.68rem;color:#00ff88;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.2);padding:6px 12px;border-radius:5px">● LIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P5 -->
+      <div class="project-card" style="border-left:none">
+        <div class="project-inner" style="border-top:2px solid #ff4d8f">
+          <div class="project-meta">
+            <div class="project-num">// PROJECT_05</div>
+          </div>
+          <div class="project-title">Gmail AI Auto-Reply System</div>
+          <div style="font-size:0.82rem;color:rgba(220,232,245,0.6);margin-bottom:1rem;line-height:1.7;font-family:'Space Mono',monospace;border-left:3px solid rgba(255,77,143,0.3);padding-left:0.8rem;">
+            A fully automated email management system that reads incoming Gmail messages, understands their context using AI, and sends intelligent, personalized replies — without any human involvement.
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="pb-label">Problem</div>
+              <div class="pb-text">Professionals and businesses receive hundreds of repetitive emails daily — inquiries, follow-ups, FAQs — and manually replying to each one wastes hours of productive time every week.</div>
+            </div>
+            <div>
+              <div class="pb-label">Solution</div>
+              <div class="pb-text">Built an n8n automation that monitors a Gmail inbox via trigger, reads each incoming email, feeds the content to an AI model for context understanding, generates a relevant and professional reply, and sends it automatically — all within seconds of receiving the email.</div>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem">
+            <div class="pb-label" style="margin-bottom:0.5rem">Key Features</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 1rem">
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--pink)">▸</span>Auto-triggered Gmail inbox monitoring</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--pink)">▸</span>AI reads and understands email context</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--pink)">▸</span>Generates professional, personalized replies</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--pink)">▸</span>Sends reply automatically via Gmail API</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--pink)">▸</span>Handles multiple email types and tones</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--pink)">▸</span>Configurable reply tone and instructions</div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-badge">n8n</span><span class="stack-badge">Gmail API</span><span class="stack-badge">OpenAI GPT</span><span class="stack-badge">Google OAuth</span><span class="stack-badge">JavaScript</span><span class="stack-badge">REST API</span>
+          </div>
+          <div class="impact-bar">
+            <div class="impact-label">// Business Impact</div>
+            <div class="impact-text">Saves 2–4 hours/day on repetitive email replies. Zero missed emails — every message gets a response instantly. Reply quality is consistent, professional, and context-aware. Easily customizable per use case or business domain.</div>
+          </div>
+          <div style="margin-top:0.8rem;background:rgba(255,77,143,0.05);border:1px solid rgba(255,77,143,0.15);border-radius:6px;padding:0.7rem 1rem">
+            <div style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:2px;color:#ff4d8f;text-transform:uppercase;margin-bottom:0.3rem">// Future Improvements</div>
+            <div style="font-size:0.8rem;color:rgba(220,232,245,0.6)">Thread-aware replies, sentiment detection for escalation routing, multi-account support, and a dashboard for reply analytics.</div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.7rem;flex-wrap:wrap">
+            <a href="https://workspace.invadertech.com/workflow/workflow/1oqeUzUNPwcgMogY" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,77,143,0.08);border:1px solid rgba(255,77,143,0.25);color:#ff4d8f;padding:6px 14px;border-radius:5px;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:1px;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='rgba(255,77,143,0.18)'" onmouseout="this.style.background='rgba(255,77,143,0.08)'">▶ VIEW WORKFLOW ↗</a>
+            <span style="display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:0.68rem;color:#00ff88;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.2);padding:6px 12px;border-radius:5px">● LIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P6 -->
+      <div class="project-card" style="border-left:none">
+        <div class="project-inner" style="border-top:2px solid #00d4ff">
+          <div class="project-meta">
+            <div class="project-num">// PROJECT_06</div>
+          </div>
+          <div class="project-title">Scrum Attendance Report Automation</div>
+          <div style="font-size:0.82rem;color:rgba(220,232,245,0.6);margin-bottom:1rem;line-height:1.7;font-family:'Space Mono',monospace;border-left:3px solid rgba(0,212,255,0.3);padding-left:0.8rem;">
+            A scheduled n8n workflow: Daily Attendance Scheduler → Read Attendance Sheet → Generate Attendance Report (Code node) → Send Attendance Email — fully automated, no manual roll-call needed.
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="pb-label">Problem</div>
+              <div class="pb-text">Team leads were manually tracking who joined daily scrum calls, then compiling attendance into sheets — a repetitive task prone to human error and missed entries.</div>
+            </div>
+            <div>
+              <div class="pb-label">Solution</div>
+              <div class="pb-text">Built an n8n workflow that captures attendance data automatically, processes and formats it, and pushes a consolidated attendance report to the team on a scheduled basis.</div>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem">
+            <div class="pb-label" style="margin-bottom:0.5rem">Key Features</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 1rem">
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">▸</span>Automated daily attendance capture</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">▸</span>Auto-formatted, scheduled report generation</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">▸</span>Zero manual roll-call or spreadsheet updates</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent)">▸</span>Consistent, error-free tracking</div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-badge">n8n</span><span class="stack-badge">Google Sheets</span><span class="stack-badge">Code Node (JS)</span><span class="stack-badge">Microsoft Outlook</span><span class="stack-badge">Scheduler / Cron</span>
+          </div>
+          <div class="impact-bar">
+            <div class="impact-label">// Business Impact</div>
+            <div class="impact-text">Removes manual attendance tracking entirely. Reports are generated and shared automatically every day, keeping team leads and management always up to date.</div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.7rem;flex-wrap:wrap">
+            <a href="https://workspace.invadertech.com/workflow/workflow/cI6o4YXrOB6ZRIp0" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.25);color:#00d4ff;padding:6px 14px;border-radius:5px;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:1px;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='rgba(0,212,255,0.18)'" onmouseout="this.style.background='rgba(0,212,255,0.08)'">▶ VIEW WORKFLOW ↗</a>
+            <span style="display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:0.68rem;color:#00ff88;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.2);padding:6px 12px;border-radius:5px">● LIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P7 -->
+      <div class="project-card" style="border-left:none">
+        <div class="project-inner" style="border-top:2px solid #a259ff">
+          <div class="project-meta">
+            <div class="project-num">// PROJECT_07</div>
+          </div>
+          <div class="project-title">Weekly Project Report Automation</div>
+          <div style="font-size:0.82rem;color:rgba(220,232,245,0.6);margin-bottom:1rem;line-height:1.7;font-family:'Space Mono',monospace;border-left:3px solid rgba(162,89,255,0.3);padding-left:0.8rem;">
+            Same scheduled n8n architecture as the Attendance workflow — Weekly Scheduler → Read Sheet → Generate Report (Code node) → Send Email — with the Code node logic swapped to compile weekly project status instead.
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="pb-label">Problem</div>
+              <div class="pb-text">Preparing weekly project status reports meant manually pulling updates from different tools and formatting them — a time-consuming task repeated every single week.</div>
+            </div>
+            <div>
+              <div class="pb-label">Solution</div>
+              <div class="pb-text">Built an n8n workflow that aggregates project data on a schedule, structures it into a readable report format, and delivers it to stakeholders automatically.</div>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem">
+            <div class="pb-label" style="margin-bottom:0.5rem">Key Features</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 1rem">
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Scheduled weekly data aggregation</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Auto-formatted status report output</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Delivered automatically to stakeholders</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Zero manual compilation effort</div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-badge">n8n</span><span class="stack-badge">Google Sheets</span><span class="stack-badge">Code Node (JS)</span><span class="stack-badge">Microsoft Outlook</span><span class="stack-badge">Scheduler / Cron</span>
+          </div>
+          <div class="impact-bar">
+            <div class="impact-label">// Business Impact</div>
+            <div class="impact-text">Saves hours of manual report preparation every week. Stakeholders receive consistent, on-time project updates without anyone chasing data.</div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.7rem;flex-wrap:wrap">
+            <a href="https://workspace.invadertech.com/workflow/workflow/ToqfKiYSX34wBGmZ" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:rgba(162,89,255,0.08);border:1px solid rgba(162,89,255,0.25);color:#a259ff;padding:6px 14px;border-radius:5px;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:1px;text-decoration:none;transition:all 0.2s" onmouseover="this.style.background='rgba(162,89,255,0.18)'" onmouseout="this.style.background='rgba(162,89,255,0.08)'">▶ VIEW WORKFLOW ↗</a>
+            <span style="display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:0.68rem;color:#00ff88;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.2);padding:6px 12px;border-radius:5px">● LIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P8 -->
+      <div class="project-card" style="border-left:none">
+        <div class="project-inner" style="border-top:2px solid #a259ff">
+          <div class="project-meta">
+            <div class="project-num">// PROJECT_08</div>
+          </div>
+          <div class="project-title">Python Voice-to-Text Automation System</div>
+          <div style="font-size:0.82rem;color:rgba(220,232,245,0.6);margin-bottom:1rem;line-height:1.7;font-family:'Space Mono',monospace;border-left:3px solid rgba(162,89,255,0.3);padding-left:0.8rem;">
+            A Python-powered speech recognition application that converts spoken audio into structured text in real time — designed for transcription, voice-based automation triggers, and AI pipeline integration.
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="pb-label">Problem</div>
+              <div class="pb-text">Manual transcription of voice recordings and meetings is time-intensive and error-prone. Existing tools are expensive, require internet dependency, and don't integrate easily with custom automation workflows.</div>
+            </div>
+            <div>
+              <div class="pb-label">Solution</div>
+              <div class="pb-text">Developed a Python application using speech recognition libraries to capture microphone input or audio files, transcribe them to text in real time, and output the result to files, APIs, or downstream automation systems — fully customizable and locally runnable.</div>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem">
+            <div class="pb-label" style="margin-bottom:0.5rem">Key Features</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 1rem">
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Real-time microphone voice capture</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Audio file (.wav / .mp3) transcription</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Output to text file, API, or console</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Runs locally — no cloud dependency</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Plug-in ready for AI pipelines &amp; n8n</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent2)">▸</span>Lightweight, fast, and extensible</div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-badge">Python</span><span class="stack-badge">SpeechRecognition</span><span class="stack-badge">PyAudio</span><span class="stack-badge">Whisper / Google STT</span><span class="stack-badge">REST API</span><span class="stack-badge">File I/O</span>
+          </div>
+          <div class="impact-bar">
+            <div class="impact-label">// Business Impact</div>
+            <div class="impact-text">Converts 60 minutes of audio to text in under 2 minutes. Eliminates manual transcription costs entirely. Seamlessly feeds transcribed text into AI automation workflows — enabling voice-triggered automation pipelines.</div>
+          </div>
+          <div style="margin-top:0.8rem;background:rgba(162,89,255,0.05);border:1px solid rgba(162,89,255,0.15);border-radius:6px;padding:0.7rem 1rem">
+            <div style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:2px;color:#a259ff;text-transform:uppercase;margin-bottom:0.3rem">// Future Improvements</div>
+            <div style="font-size:0.8rem;color:rgba(220,232,245,0.6)">Speaker diarization (who said what), multi-language support, direct integration with n8n webhook for voice-triggered automation, and a web-based UI for non-technical users.</div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.7rem;flex-wrap:wrap">
+            <span style="display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:0.68rem;color:#ffb347;background:rgba(255,179,71,0.07);border:1px solid rgba(255,179,71,0.2);padding:6px 12px;border-radius:5px">⚙ Python / Local</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P9 -->
+      <div class="project-card" style="border-left:none">
+        <div class="project-inner" style="border-top:2px solid #00ff88">
+          <div class="project-meta">
+            <div class="project-num">// PROJECT_09</div>
+          </div>
+          <div class="project-title">Calling Monitor — Live Call Dashboard</div>
+          <div style="font-size:0.82rem;color:rgba(220,232,245,0.6);margin-bottom:1rem;line-height:1.7;font-family:'Space Mono',monospace;border-left:3px solid rgba(0,255,136,0.3);padding-left:0.8rem;">
+            A Flask-based dashboard that monitors live calls on an Asterisk PBX in real time — with browser-based call audio, packaged and deployed via Docker.
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="pb-label">Problem</div>
+              <div class="pb-text">Teams had no easy way to monitor live PBX call activity in real time or listen in on calls without direct access to the Asterisk server or physical phone hardware.</div>
+            </div>
+            <div>
+              <div class="pb-label">Solution</div>
+              <div class="pb-text">Built a Flask dashboard that connects to Asterisk via AMI to stream live call events, stores data in SQLite, and streams call audio directly to the browser using SIP/WebRTC — fully containerized with Docker for easy deployment.</div>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem">
+            <div class="pb-label" style="margin-bottom:0.5rem">Key Features</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 1rem">
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>Real-time live call monitoring via AMI</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>Browser-based call audio (SIP/WebRTC)</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>Lightweight SQLite storage</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>Fully Dockerized deployment</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>Live call transfer support</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--accent3)">▸</span>Dashboard view of all active calls</div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-badge">Python</span><span class="stack-badge">Flask</span><span class="stack-badge">Asterisk AMI</span><span class="stack-badge">SQLite</span><span class="stack-badge">SIP.js / WebRTC</span><span class="stack-badge">Docker</span>
+          </div>
+          <div class="impact-bar">
+            <div class="impact-label">// Business Impact</div>
+            <div class="impact-text">Gives teams instant visibility into live call activity from any browser — no desk phone needed. Docker packaging makes it deployable on any server in minutes.</div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.7rem;flex-wrap:wrap">
+            <span style="display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:0.68rem;color:#00ff88;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.2);padding:6px 12px;border-radius:5px">⚙ Python / Flask / Docker</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P10 -->
+      <div class="project-card" style="border-left:none">
+        <div class="project-inner" style="border-top:2px solid #ffb347">
+          <div class="project-meta">
+            <div class="project-num">// PROJECT_10</div>
+          </div>
+          <div class="project-title">Code Review AI</div>
+          <div style="font-size:0.82rem;color:rgba(220,232,245,0.6);margin-bottom:1rem;line-height:1.7;font-family:'Space Mono',monospace;border-left:3px solid rgba(255,179,71,0.3);padding-left:0.8rem;">
+            A Flask-based tool that reviews code using a locally-run Ollama AI model — giving instant feedback without sending code to any external cloud service.
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="pb-label">Problem</div>
+              <div class="pb-text">Manual code reviews are slow and inconsistent, and sending proprietary code to cloud-based AI services raises privacy and security concerns for many teams.</div>
+            </div>
+            <div>
+              <div class="pb-label">Solution</div>
+              <div class="pb-text">Built a Flask application that accepts code submissions and runs them through a locally-hosted Ollama model, returning structured feedback on quality, bugs, and best practices — entirely on-premise.</div>
+            </div>
+          </div>
+          <div style="margin-bottom:1rem">
+            <div class="pb-label" style="margin-bottom:0.5rem">Key Features</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 1rem">
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">▸</span>Local AI-powered code review (Ollama)</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">▸</span>No code leaves the local server</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">▸</span>Feedback on bugs, quality &amp; best practices</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">▸</span>Simple Flask web interface</div>
+              <div style="font-size:0.78rem;color:rgba(220,232,245,0.65);padding:3px 0;padding-left:0.9rem;position:relative"><span style="position:absolute;left:0;color:var(--amber)">▸</span>Zero API cost — runs on local hardware</div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-badge">Python</span><span class="stack-badge">Flask</span><span class="stack-badge">Ollama (Local AI)</span><span class="stack-badge">REST API</span>
+          </div>
+          <div class="impact-bar">
+            <div class="impact-label">// Business Impact</div>
+            <div class="impact-text">Speeds up code review turnaround while keeping all code fully private and on-premise — zero dependency on external AI APIs or associated costs.</div>
+          </div>
+          <div style="margin-top:1rem;display:flex;gap:0.7rem;flex-wrap:wrap">
+            <span style="display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:0.68rem;color:#ffb347;background:rgba(255,179,71,0.07);border:1px solid rgba(255,179,71,0.2);padding:6px 12px;border-radius:5px">⚙ Python / Flask / Local</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY HIRE ME -->
+  <section id="why">
+    <div class="section-header">
+      <div class="section-eyebrow">For Freelance Clients</div>
+      <div class="section-title">Why Hire Me</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-number">01</div>
+        <div class="why-title">Problem-First Mindset</div>
+        <div class="why-text">I don't just write code — I understand the business problem first. Every solution is designed to reduce friction, save time, or automate pain points you're actually facing.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">02</div>
+        <div class="why-title">Full Stack + AI Together</div>
+        <div class="why-text">Most developers do frontend/backend or AI separately. I do both. I can take a project from workflow design to API integration to AI layer — end to end, one person.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">03</div>
+        <div class="why-title">Automation is My Default</div>
+        <div class="why-text">If something can be automated, I'll automate it. I build systems that run without manual intervention — saving your team ongoing time and effort, not just a one-time fix.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">04</div>
+        <div class="why-title">Delivers, Not Just Designs</div>
+        <div class="why-text">No endless mockups or half-finished prototypes. I deliver working, tested systems with clean documentation you can hand off or extend at any time.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">05</div>
+        <div class="why-title">Modern AI Stack</div>
+        <div class="why-text">I work with OpenAI, Gemini, and local models (Ollama) — giving you flexibility between cost, privacy, and capability based on what your project actually needs.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-number">06</div>
+        <div class="why-title">Clear Communication</div>
+        <div class="why-text">No technical jargon fog. I explain what I'm building, why, and what it achieves — so you always know where your project stands and what it will deliver.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header">
+      <div class="section-eyebrow">Background</div>
+      <div class="section-title">Experience</div>
+    </div>
+    <div class="exp-timeline">
+      <div class="exp-item">
+        <div class="exp-role">AI Engineer · n8n Workflow Automation · Python Developer</div>
+        <div class="exp-org">IT Industry · BCA Graduate · 1 Year Experience · Currently Active</div>
+        <ul class="exp-points">
+          <li>Designed and deployed AI-powered helpdesk and support automation systems used in live business environments</li>
+          <li>Built and maintained REST API backends with MongoDB, handling user data, tickets, and system events at scale</li>
+          <li>Developed multi-step n8n automation workflows — reducing manual workload by 10–15 hours per week</li>
+          <li>Integrated OpenAI GPT, Google Gemini, and Ollama models into production AI pipelines with fallback logic</li>
+          <li>Created WhatsApp-based AI support bots with intelligent routing, auto-replies, and ticket escalation</li>
+          <li>Tested and documented all APIs using Postman; built reusable, modular API integration layers</li>
+          <li>Applied Python and JavaScript across scripting, AI response processing, and backend API development</li>
+          <li>Built Google Sheets automations, webhook workflows, and real-time data sync pipelines for business teams</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header">
+      <div class="section-eyebrow">Let's Work Together</div>
+      <div class="section-title">Contact</div>
+    </div>
+    <div class="contact-box">
+      <h2>Have a project in mind?</h2>
+      <p>Available for freelance work, automation consulting, and AI system builds.<br>Let's talk about what you need built.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:2rem">
+        <a class="email-display" href="mailto:mohdjaved9462@gmail.com" target="_top" onclick="contactAction('mohdjaved9462@gmail.com','Mail App')" style="text-decoration:none">📧 mohdjaved9462@gmail.com</a>
+        <a class="email-display" href="tel:+917088893795" target="_top" onclick="contactAction('+917088893795','Dialer')" style="text-decoration:none">📞 +91 7088893795</a>
+      </div>
+      <button class="btn-primary" onclick="openPopup()" style="border:none;cursor:pointer;font-family:'Syne',sans-serif">✉ Send Me a Message</button>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/mohd-javed-355b95282" target="_blank" class="social-link">🔗 LinkedIn</a>
+        <a href="https://github.com/mrajnabi72-rgb" target="_blank" class="social-link">🐙 GitHub</a>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CONTACT POPUP MODAL ============ -->
+<div id="popup-overlay" onclick="closePopup()" style="
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:1rem;
+">
+  <div id="popup-card" onclick="event.stopPropagation()" style="
+    background:#0e1420;border:1px solid rgba(0,212,255,0.2);
+    border-radius:16px;padding:0;max-width:480px;width:100%;
+    position:relative;overflow:hidden;
+    animation:popIn 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  ">
+    <!-- Top gradient bar -->
+    <div style="height:3px;background:linear-gradient(90deg,#00d4ff,#a259ff,#00ff88)"></div>
+
+    <!-- Header -->
+    <div style="padding:2rem 2rem 1.2rem;border-bottom:1px solid rgba(255,255,255,0.06)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:3px;color:#00d4ff;text-transform:uppercase;margin-bottom:0.4rem">Get In Touch</div>
+          <div style="font-size:1.4rem;font-weight:800;letter-spacing:-0.5px">Contact Mohd Javed</div>
+          <div style="font-size:0.8rem;color:#6a7f99;margin-top:0.3rem;font-family:'Space Mono',monospace">AI Engineer · n8n Workflow Automation · Python Developer</div>
+        </div>
+        <button onclick="closePopup()" style="
+          background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+          color:#6a7f99;width:32px;height:32px;border-radius:50%;cursor:pointer;
+          font-size:1rem;display:flex;align-items:center;justify-content:center;
+          transition:all 0.2s;flex-shrink:0;
+        " onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.color='#fff'" onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.color='#6a7f99'">✕</button>
+      </div>
+    </div>
+
+    <!-- Contact Info Cards -->
+    <div style="padding:1.5rem 2rem">
+      <div style="display:grid;gap:0.8rem;margin-bottom:1.5rem">
+
+        <!-- Email card -->
+        <div id="ec1" style="
+          background:#141c2a;border:1px solid rgba(0,212,255,0.15);
+          border-radius:10px;padding:1rem 1.2rem;
+          display:flex;align-items:center;gap:1rem;cursor:pointer;transition:all 0.2s;
+        " onclick="contactAction('mohdjaved9462@gmail.com','Mail App');window.location.href='mailto:mohdjaved9462@gmail.com'"
+           onmouseover="this.style.borderColor='rgba(0,212,255,0.4)';this.style.background='rgba(0,212,255,0.05)'"
+           onmouseout="this.style.borderColor='rgba(0,212,255,0.15)';this.style.background='#141c2a'">
+          <div style="
+            width:40px;height:40px;border-radius:8px;flex-shrink:0;
+            background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);
+            display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+          ">📧</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:2px;color:#6a7f99;text-transform:uppercase;margin-bottom:0.2rem">Email</div>
+            <div style="font-size:0.88rem;color:#dce8f5;font-weight:500;word-break:break-all">mohdjaved9462@gmail.com</div>
+          </div>
+          <div id="ec1-status" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#00d4ff;flex-shrink:0">TAP TO MAIL</div>
+        </div>
+
+        <!-- Phone card -->
+        <div id="ec2" style="
+          background:#141c2a;border:1px solid rgba(162,89,255,0.15);
+          border-radius:10px;padding:1rem 1.2rem;
+          display:flex;align-items:center;gap:1rem;cursor:pointer;transition:all 0.2s;
+        " onclick="contactAction('+917088893795','Dialer');window.location.href='tel:+917088893795'"
+           onmouseover="this.style.borderColor='rgba(162,89,255,0.4)';this.style.background='rgba(162,89,255,0.05)'"
+           onmouseout="this.style.borderColor='rgba(162,89,255,0.15)';this.style.background='#141c2a'">
+          <div style="
+            width:40px;height:40px;border-radius:8px;flex-shrink:0;
+            background:rgba(162,89,255,0.1);border:1px solid rgba(162,89,255,0.2);
+            display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+          ">📞</div>
+          <div style="flex:1">
+            <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:2px;color:#6a7f99;text-transform:uppercase;margin-bottom:0.2rem">Phone / WhatsApp</div>
+            <div style="font-size:0.88rem;color:#dce8f5;font-weight:500">+91 7088893795</div>
+          </div>
+          <div id="ec2-status" style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#a259ff;flex-shrink:0">TAP TO CALL</div>
+        </div>
+
+        <!-- WhatsApp direct -->
+        <div style="
+          background:#141c2a;border:1px solid rgba(0,255,136,0.15);
+          border-radius:10px;padding:1rem 1.2rem;
+          display:flex;align-items:center;gap:1rem;cursor:pointer;transition:all 0.2s;
+        " onclick="window.open('https://wa.me/917088893795?text=Hi%20Mohd%20Javed%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.','_blank')"
+           onmouseover="this.style.borderColor='rgba(0,255,136,0.4)';this.style.background='rgba(0,255,136,0.05)'"
+           onmouseout="this.style.borderColor='rgba(0,255,136,0.15)';this.style.background='#141c2a'">
+          <div style="
+            width:40px;height:40px;border-radius:8px;flex-shrink:0;
+            background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.2);
+            display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+          ">💬</div>
+          <div style="flex:1">
+            <div style="font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:2px;color:#6a7f99;text-transform:uppercase;margin-bottom:0.2rem">WhatsApp Direct</div>
+            <div style="font-size:0.88rem;color:#00ff88;font-weight:500">Chat on WhatsApp →</div>
+          </div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.65rem;color:#00ff88;flex-shrink:0">OPEN ↗</div>
+        </div>
+
+      </div>
+
+      <!-- Send Email CTA -->
+      <a href="mailto:mohdjaved9462@gmail.com?subject=Project%20Inquiry&body=Hi%20Mohd%20Javed%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.%0A%0A" style="
+        display:block;background:var(--accent);color:#000;
+        padding:0.9rem;border-radius:8px;text-align:center;
+        font-size:0.82rem;font-weight:700;letter-spacing:1px;
+        text-transform:uppercase;text-decoration:none;
+        transition:all 0.2s;margin-bottom:1rem;
+        font-family:'Syne',sans-serif;
+      " onmouseover="this.style.background='#fff'" onmouseout="this.style.background='#00d4ff'">
+        ✉ Send Email Now
+      </a>
+
+      <a href="https://www.linkedin.com/in/mohd-javed-355b95282" target="_blank" style="
+        display:flex;align-items:center;justify-content:center;gap:8px;
+        background:#141c2a;border:1px solid rgba(0,119,181,0.3);
+        color:#0e9de8;padding:0.7rem;border-radius:8px;
+        font-size:0.78rem;font-weight:600;letter-spacing:1px;
+        text-decoration:none;transition:all 0.2s;margin-bottom:1rem;
+        font-family:'Space Mono',monospace;
+      " onmouseover="this.style.background='rgba(0,119,181,0.1)';this.style.borderColor='rgba(0,119,181,0.6)'" onmouseout="this.style.background='#141c2a';this.style.borderColor='rgba(0,119,181,0.3)'">
+        🔗 View LinkedIn Profile ↗
+      </a>
+
+      <div style="text-align:center;font-family:'Space Mono',monospace;font-size:0.68rem;color:#6a7f99;letter-spacing:1px">
+        Usually responds within 24 hours
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span>MOHD JAVED · AI Engineer · n8n Workflow Automation · Python Developer</span>
+    <span>Built with intention · © 2025</span>
+  </div>
+</footer>
+
+<style>
+@keyframes popIn{
+  from{opacity:0;transform:scale(0.85) translateY(20px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+@keyframes popOut{
+  from{opacity:1;transform:scale(1)}
+  to{opacity:0;transform:scale(0.9)}
+}
+</style>
+<script>
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});}
+  });
+});
+
+// Scroll reveal
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.style.opacity='1';entry.target.style.transform='translateY(0)';}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.project-card,.why-card,.skill-block,.about-card,.stat-box').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+
+// Dynamic logo — split into letters for wave animation
+(function(){
+  const el=document.getElementById('dynamicLogo');
+  if(el){
+    const text=el.textContent;
+    el.textContent='';
+    [...text].forEach((ch,i)=>{
+      const s=document.createElement('span');
+      s.className='lch';
+      s.style.setProperty('--i',i);
+      s.textContent=ch===' '?'\u00A0':ch;
+      el.appendChild(s);
+    });
+  }
+})();
+
+// Typewriter
+const words=['Systems','Pipelines','Workflows','Automations'];
+let wi=0,ci=0,deleting=false;
+const tw=document.querySelector('.hero h1 .accent');
+function type(){
+  const word=words[wi];
+  if(!deleting){tw.childNodes[0].textContent=word.slice(0,ci+1);ci++;if(ci===word.length){deleting=true;setTimeout(type,1800);return;}}
+  else{tw.childNodes[0].textContent=word.slice(0,ci-1);ci--;if(ci===0){deleting=false;wi=(wi+1)%words.length;}}
+  setTimeout(type,deleting?60:100);
+}
+setTimeout(type,1500);
+
+// ---- POPUP ----
+function openPopup(){
+  const ov=document.getElementById('popup-overlay');
+  const card=document.getElementById('popup-card');
+  ov.style.display='flex';
+  card.style.animation='popIn 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards';
+  document.body.style.overflow='hidden';
+}
+function closePopup(){
+  const ov=document.getElementById('popup-overlay');
+  const card=document.getElementById('popup-card');
+  card.style.animation='popOut 0.2s ease forwards';
+  setTimeout(()=>{ov.style.display='none';document.body.style.overflow='';},200);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePopup();});
+
+// ---- COPY ----
+function contactAction(text,label){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).catch(()=>{fallbackCopy(text);});
+    }else{
+      fallbackCopy(text);
+    }
+  }catch(e){
+    try{fallbackCopy(text);}catch(e2){}
+  }
+  showToast('✓ Copied — opening '+label+'…');
+}
+function fallbackCopy(text){
+  try{
+    const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);
+  }catch(e){}
+}
+function showToast(msg){
+  const toast=document.createElement('div');
+  toast.textContent=msg;
+  toast.style.cssText="position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#0e1420;border:1px solid rgba(0,212,255,0.4);color:#00d4ff;padding:10px 20px;border-radius:8px;font-family:'Space Mono',monospace;font-size:0.75rem;z-index:2000;box-shadow:0 4px 20px rgba(0,0,0,0.5);opacity:0;transition:opacity 0.25s";
+  document.body.appendChild(toast);
+  requestAnimationFrame(()=>{toast.style.opacity='1';});
+  setTimeout(()=>{toast.style.opacity='0';setTimeout(()=>toast.remove(),300);},2200);
+}
+
+function copyToClip(text,el){
+  navigator.clipboard.writeText(text).then(()=>{
+    const orig=el.textContent||el.innerText;
+    if(typeof el==='object'&&el.nodeType){el.textContent='✓ COPIED!';setTimeout(()=>{el.textContent=orig.includes('@')||orig.includes('9')?'TAP TO COPY':orig;},2000);}
+  }).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    if(typeof el==='object'&&el.nodeType){el.textContent='✓ COPIED!';}
+  });
+}
+</script>
+</body>
+</html>
